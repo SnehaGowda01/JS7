@@ -1,0 +1,122 @@
+<!-- Print 3 Digit Palindrome Number -->
+<html>
+<head>
+<body>
+<input type="number" id="numberInput" placeholder="Enter a 3-digit number" />
+    <button onclick="printThreeDigitNumber()">Print Number</button>
+    <p id="output"></p>
+    <script>
+        function printThreeDigitNumber() {
+            let num = document.getElementById('numberInput').value;
+            let res = '';
+            let org = num;
+            let rev = 0;
+            let temp = num;
+            
+            while (temp > 0) {
+                let digit = temp % 10;
+                rev = rev * 10 + digit;
+                temp = parseInt(temp / 10);
+            }
+            
+            if (num == rev) {
+                res = org + " is a palindrome number.";
+            } else {
+                res = org + " is not a palindrome number.";
+            }
+            document.getElementById('output').innerText = res;
+        }
+    </script>
+</html>
+
+
+<!-- Prime Numbers from 1-20  --> 
+<!DOCTYPE html>
+<body>
+  <h3>Prime Numbers from 1-20 are</h3>
+<script>
+for(num=2;num<=20;num++)
+{
+    count=0;
+    for(i=1;i<=num;i++)
+{
+    if(num%i==0)
+    count++;
+}
+if(count==2)
+document.write(num +" ");
+}
+</script>
+</body>
+</html> 
+
+<br><br>
+<!-- GCD of two Numbers -->
+<!DOCTYPE html>
+<head>
+  <body>
+    Enter first number: <input type="number" id="a">
+    Enter second number: <input type="number" id="b">
+    <input type="button" id="btn" value="Find GCD">
+    <p id="result"></p>
+<script>
+  document.getElementById("btn").onclick=function(){
+    a=parseInt(document.getElementById("a").value);
+    b=parseInt(document.getElementById("b").value);
+    gcd=1;
+    for(i=1; i<=a && i<=b; i++)
+{
+    if(a%i==0 && b%i==0)
+    gcd=i;
+}
+document.getElementById("result").innerHTML="GCD of" + a+" and "+ b+ " is "+gcd;
+}
+</script>
+</html>
+
+<!-- Simple Form Design using input,option and date -->
+<!DOCTYPE html>
+<html>
+<head>
+<body>
+
+<h2>Simple Form</h2>
+
+Option:
+<select id="opt">
+  <option value="">--Select--</option>
+  <option>Option 1</option>
+  <option>Option 2</option>
+  <option>Option 3</option>
+</select>
+<br><br>
+
+Enter Name:
+<input type="text" id="name">
+<br><br>
+
+Select Date:
+<input type="date" id="date">
+<br><br>
+
+<input type="button" value="Submit" id="btn">
+<p id="msg"></p>
+
+<script>
+document.getElementById("btn").onclick = function() {
+  o = document.getElementById("opt").value;
+  n = document.getElementById("name").value;
+  d = document.getElementById("date").value;
+  text = "";
+
+  if (o == "" || n == "" || d == "")
+    text = "All fields are required!";
+  else
+    text = "Form submitted successfully!";
+
+  document.getElementById("msg").innerHTML = text;
+}
+</script>
+</body>
+</head>
+</html>
